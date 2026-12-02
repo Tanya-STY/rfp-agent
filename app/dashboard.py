@@ -35,9 +35,12 @@ st.set_page_config(page_title="RFP Agent", page_icon="📑", layout="wide")
 
 @st.cache_data(ttl=10)
 def list_runs() -> list[str]:
-    dirs = [d for d in RUNS.iterdir() if (d / "summary.json").exists()]
-    return [d.name for d in sorted(dirs, key=lambda d: (d / "summary.json").stat().st_mtime,
-                                   reverse=True)]
+    # Runs live in runs/<id>/; the committed samples are one level deeper (runs/sample/<id>/).
+    if not RUNS.exists():
+        return []
+    files = list(RUNS.glob("*/summary.json")) + list(RUNS.glob("*/*/summary.json"))
+    files.sort(key=lambda f: f.stat().st_mtime, reverse=True)
+    return [f.parent.relative_to(RUNS).as_posix() for f in files]
 
 
 @st.cache_data
