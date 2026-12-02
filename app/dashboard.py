@@ -79,9 +79,11 @@ t_run, t_result, t_obs, t_eval = st.tabs(["▶ Run", "📄 Results", "📈 Obser
 # ---- Run ------------------------------------------------------------------------------
 with t_run:
     files = [p for d in INPUT_DIRS if d.exists() for p in sorted(d.iterdir())
-             if p.suffix.lower() in {".md", ".pdf", ".docx"}]
+             if p.suffix.lower() in {".md", ".pdf", ".docx"} and p.name.lower() != "readme.md"]
+    # Start on the shortest test RFP (~2.5 min), so a live demo can't analyse the wrong file.
+    start = next((i for i, p in enumerate(files) if "council" in p.name), 0)
     c1, c2 = st.columns([2, 1])
-    choice = c1.selectbox("RFP", files, format_func=lambda p: str(p.relative_to(ROOT)))
+    choice = c1.selectbox("RFP", files, index=start, format_func=lambda p: str(p.relative_to(ROOT)))
     upload = c2.file_uploader("…or upload one", type=["md", "pdf", "docx"])
     st.caption("Runs on local Ollama (qwen2.5:7b). On an M2 Pro: ~2.5 min for the council RFQ, "
                "~4.5 min for the water RFP, ~14 min for the main RFP.")
