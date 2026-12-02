@@ -33,6 +33,12 @@ Score it yourself with no model calls:
 python -m rfp_agent eval runs/sample/main-final --name sample-check
 ```
 
+## `council-final/` and `water-final/`: the two held-out RFPs (1 Dec 2026)
+
+Same code and prompts as `main-final`, run on the 16 GB M2 Pro:
+- **Council RFQ** (`evals/rfps/rfp_adversarial_council.md`): 14 requirements, injection quarantined, 2/2 planted risks, 6/6 trap checks, precision 100%, 2.6 min.
+- **Water RFP** (`evals/rfps/rfp_water_fieldops.md`): 3/3 planted risks, 7/7 trap checks, precision 100%, 5.7 min.
+
 ## `phase1-live2/`: the first complete run (Phase 1, 8 GB M2)
 
 Kept as evidence for the failure log (`notes/phase1_failures.md`, F4–F10). It predates
