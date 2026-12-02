@@ -18,7 +18,7 @@ notes: >
     approach_granularity check.
   - v2.0.0: run 3 showed v1.1.0 was not enough - with 84 requirements the model still
     produced a 47-id catch-all item (with duplicated ids) and only 2 items in total.
-    The prompt is now scoped to one workstream group (<= 25 requirements) per call; the
+    The prompt is now scoped to one workstream group (<= 25 requirements, later cut to 12 after F18) per call; the
     code concatenates the groups. Small, local tasks are what a 7B model does well.
   - Assumptions are requested explicitly so gaps in the RFP become visible assumptions
     rather than silent design choices.

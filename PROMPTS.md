@@ -47,7 +47,7 @@ Two details make prompts safer to change:
 **Job:** propose 1–4 approach items for one workstream, for example security or integration.
 
 **Key instructions and why:**
-- **One workstream per call.** In early runs the model covered every must requirement with one catch-all item holding 47–60 ids. Splitting the work into groups of up to 25 requirements fixed it; code joins the groups.
+- **One workstream per call.** In early runs the model covered every must requirement with one catch-all item holding 47–60 ids. Splitting the work into one call per workstream fixed it; code joins the groups. Groups started at up to 25 requirements and were cut to 12 (`max_requirements_per_design_call`) after 25 still dropped most must ids (F18).
 - **"At most N requirement ids per item. Never list an id twice."** This is also checked in code.
 - **A search action instead of native tool calling:** `{"action": "search"}` or `{"action": "final"}`. Native tool calling is unreliable on 7B models, while a JSON field is reliable and easy to trace. Code caps searches at 3.
 - **"Respect stated constraints (hosting, data residency, legacy, budget, timeline)."**
